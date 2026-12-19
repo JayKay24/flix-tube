@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Post, Res, ValidationPipe } from "@nestjs/common";
+import { Controller, Get, Param, Res, ValidationPipe } from "@nestjs/common";
 import { GetVideoParams } from "./dto/params-video.dto";
 import path from "node:path";
 import { createReadStream } from "node:fs";

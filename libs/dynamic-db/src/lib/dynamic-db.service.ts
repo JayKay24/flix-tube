@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectConnection } from '@nestjs/mongoose';
-import { Collection, Connection, Document, Model, Schema } from 'mongoose';
+import { Connection, Document, Model, Schema } from 'mongoose';
 
 @Injectable()
 export class FlixTubeDynamicDbService {

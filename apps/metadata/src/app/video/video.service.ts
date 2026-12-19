@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { UpdateVideoDto } from './dto/update-video.dto';
 import { InjectModel } from '@nestjs/mongoose';
 import { Video } from './schemas/video.schema';
-import mongoose, { Model } from 'mongoose';
+import { Model } from 'mongoose';
 import { IVideoUploaded } from '@flix-tube/rmq-broker';
 
 @Injectable()

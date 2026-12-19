@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { UpdateViewedDto } from './dto/update-viewed.dto';
 import { InjectModel } from '@nestjs/mongoose';
 import { Viewed } from './schemas/viewed.schema';
-import mongoose, { Model } from 'mongoose';
+import { Model } from 'mongoose';
 import { IViewed } from '@flix-tube/rmq-broker';
 
 @Injectable()

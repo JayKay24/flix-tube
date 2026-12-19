@@ -2,7 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { VideoController } from '../video.controller';
 import { VideoService } from '../video.service';
 import { Response } from 'express';
-import { IVideoUploaded, ExchangeType } from '@flix-tube/rmq-broker';
+import { IVideoUploaded } from '@flix-tube/rmq-broker';
 import { GetVideoParam } from '../dto/param-video.dto';
 
 describe('VideoController', () => {
@@ -97,7 +97,7 @@ describe('VideoController', () => {
       mockVideoService.create.mockResolvedValue(undefined);
 
       // Mock console.log to prevent test output pollution
-      const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
+      const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => undefined);
 
       await controller.handleMessage(message);
 
