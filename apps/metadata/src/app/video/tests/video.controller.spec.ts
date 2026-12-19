@@ -36,7 +36,9 @@ describe('VideoController', () => {
 
   describe('findAll', () => {
     it('should return an array of videos', async () => {
-      const videos = [{ id: '1', name: 'Test Video', url: 'http://example.com/1' }];
+      const videos = [
+        { id: '1', name: 'Test Video', url: 'http://example.com/1' },
+      ];
       mockVideoService.findAll.mockResolvedValue(videos);
 
       const mockResponse = {
@@ -52,7 +54,11 @@ describe('VideoController', () => {
 
   describe('findOne', () => {
     it('should return a single video if found', async () => {
-      const video = { id: '1', name: 'Test Video', url: 'http://example.com/1' };
+      const video = {
+        id: '1',
+        name: 'Test Video',
+        url: 'http://example.com/1',
+      };
       mockVideoService.findOne.mockResolvedValue(video);
 
       const mockResponse = {
@@ -97,12 +103,14 @@ describe('VideoController', () => {
       mockVideoService.create.mockResolvedValue(undefined);
 
       // Mock console.log to prevent test output pollution
-      const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => undefined);
+      const consoleSpy = jest
+        .spyOn(console, 'log')
+        .mockImplementation(() => undefined);
 
       await controller.handleMessage(message);
 
       expect(service.create).toHaveBeenCalledWith(videoUploaded);
-      expect(consoleSpy).toHaveBeenCalledWith("Received message: ", message);
+      expect(consoleSpy).toHaveBeenCalledWith('Received message: ', message);
 
       consoleSpy.mockRestore(); // Restore original console.log
     });

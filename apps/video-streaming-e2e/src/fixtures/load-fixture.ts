@@ -25,7 +25,7 @@ async function loadFixture() {
     const data = JSON.parse(fileContent);
 
     // Transform the data to use MongoDB's ObjectId
-    const documents = data.map(item => ({
+    const documents = data.map((item) => ({
       ...item,
       _id: new ObjectId(item._id),
     }));
@@ -35,11 +35,12 @@ async function loadFixture() {
     await collection.deleteMany({});
 
     // Insert the new data
-    console.log(`Inserting ${documents.length} document(s) into ${COLLECTION_NAME}...`);
+    console.log(
+      `Inserting ${documents.length} document(s) into ${COLLECTION_NAME}...`,
+    );
     await collection.insertMany(documents);
 
     console.log('Fixture data loaded successfully.');
-
   } catch (err) {
     console.error('An error occurred while loading the fixture:', err);
     process.exit(1);

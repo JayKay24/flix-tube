@@ -1,7 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { AppController } from '../app.controller';
 import { AppService } from '../app.service';
-import { ProducerService } from "@flix-tube/rmq-broker";
+import { ProducerService } from '@flix-tube/rmq-broker';
 
 describe('AppController', () => {
   let app: TestingModule;
@@ -10,13 +10,14 @@ describe('AppController', () => {
     app = await Test.createTestingModule({
       controllers: [AppController],
       providers: [
-        AppService, {
+        AppService,
+        {
           provide: ProducerService,
           useValue: {
             sendMessage: jest.fn(),
             isReady: jest.fn().mockResolvedValue(true),
           },
-        }
+        },
       ],
     }).compile();
   });

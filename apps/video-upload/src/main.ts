@@ -13,7 +13,7 @@ async function bootstrap() {
   const port = process.env.PORT || 3000;
   await app.listen(port);
   Logger.log(
-    `🚀 video-upload microservice is running on: http://localhost:${port}`
+    `🚀 video-upload microservice is running on: http://localhost:${port}`,
   );
 }
 

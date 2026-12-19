@@ -6,15 +6,9 @@
     "noUnusedLocals": false,
     "noImplicitAny": false,
     "rootDir": ".",
-    "types": [
-      "jest",
-      "node"
-    ]
+    "types": ["jest", "node"]
   },
-  "include": [
-    "jest.config.ts",
-    "src/**/*.ts"
-  ],
+  "include": ["jest.config.ts", "src/**/*.ts"],
   "references": [
     {
       "path": "../../libs/mongodb-fixtures"

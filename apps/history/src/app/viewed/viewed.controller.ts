@@ -1,11 +1,4 @@
-import {
-  Controller,
-  Get,
-  Body,
-  Patch,
-  Param,
-  Delete,
-} from '@nestjs/common';
+import { Controller, Get, Body, Patch, Param, Delete } from '@nestjs/common';
 import { ViewedService } from './viewed.service';
 import { UpdateViewedDto } from './dto/update-viewed.dto';
 import { EventPattern, Payload } from '@nestjs/microservices';

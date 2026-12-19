@@ -6,7 +6,11 @@ import { Connection, Document, Model, Schema } from 'mongoose';
 export class FlixTubeDynamicDbService {
   constructor(@InjectConnection() private connection: Connection) {}
 
-  getDynamicModel<T>(dbName: string, collectionName: string, schema: Schema<T>): Model<T> {
+  getDynamicModel<T>(
+    dbName: string,
+    collectionName: string,
+    schema: Schema<T>,
+  ): Model<T> {
     const dynamicDbConnection = this.connection.useDb(dbName);
     if (!dynamicDbConnection.models[collectionName]) {
       return dynamicDbConnection.model<T>(collectionName, schema);
@@ -14,10 +18,15 @@ export class FlixTubeDynamicDbService {
     return dynamicDbConnection.models[collectionName] as Model<T>;
   }
 
-  async collectionExists(dbName: string, collectionName: string): Promise<boolean> {
+  async collectionExists(
+    dbName: string,
+    collectionName: string,
+  ): Promise<boolean> {
     const dynamicDbConnection = this.connection.useDb(dbName);
     try {
-      const collections = await dynamicDbConnection.db?.listCollections({ name: collectionName }).toArray();
+      const collections = await dynamicDbConnection.db
+        ?.listCollections({ name: collectionName })
+        .toArray();
       if (collections) {
         return collections.length > 0;
       }
@@ -28,24 +37,38 @@ export class FlixTubeDynamicDbService {
     }
   }
 
-  async getCollection(dbName: string, collectionName: string): Promise<Document<any>[] | any[]> {
-    const collectionALreadyExists = await this.collectionExists(dbName, collectionName);
+  async getCollection(
+    dbName: string,
+    collectionName: string,
+  ): Promise<Document<any>[] | any[]> {
+    const collectionALreadyExists = await this.collectionExists(
+      dbName,
+      collectionName,
+    );
     if (collectionALreadyExists) {
       const dynamicDbConnection = this.connection.useDb(dbName);
-      return await dynamicDbConnection.collection(collectionName).find().toArray()
+      return await dynamicDbConnection
+        .collection(collectionName)
+        .find()
+        .toArray();
     } else {
-      console.log("Collection does not exist. Skipping get: " + collectionName);
+      console.log('Collection does not exist. Skipping get: ' + collectionName);
       return [];
     }
   }
 
   async dropCollection(dbName: string, collectionName: string): Promise<void> {
-    const collectionALreadyExists = await this.collectionExists(dbName, collectionName);
+    const collectionALreadyExists = await this.collectionExists(
+      dbName,
+      collectionName,
+    );
     if (collectionALreadyExists) {
       const dynamicDbConnection = this.connection.useDb(dbName);
       await dynamicDbConnection.collection(collectionName).drop();
     } else {
-      console.log("Collection does not exist. Skipping drop: " + collectionName);
+      console.log(
+        'Collection does not exist. Skipping drop: ' + collectionName,
+      );
     }
   }
 

@@ -3,7 +3,7 @@ import axios from 'axios';
 
 const HISTORY_HOST = process.env.HISTORY_HOST;
 if (!HISTORY_HOST) {
-  console.error("HISTORY_HOST is not defined");
+  console.error('HISTORY_HOST is not defined');
   process.exit(1);
 }
 

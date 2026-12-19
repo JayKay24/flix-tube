@@ -7,7 +7,7 @@ services:
       context: .
     container_name: db-fixture-rest-api
     ports:
-      - "9000:${PORT}"
+      - '9000:${PORT}'
     depends_on:
       db:
         condition: service_started
@@ -15,4 +15,4 @@ services:
       - DB_FIXTURES_DB_HOST=${DB_FIXTURES_DB_HOST}
       - FIXTURES_DIR=${FIXTURES_DIR}
       - PORT=${PORT}
-    restart: "always"
+    restart: 'always'

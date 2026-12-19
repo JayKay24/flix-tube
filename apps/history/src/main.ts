@@ -13,16 +13,16 @@ async function bootstrap() {
   app.enableCors();
   const port = process.env.PORT;
   if (!port) {
-    throw new Error("Please specify the port number for the HTTP server with the environment variable PORT.");
+    throw new Error(
+      'Please specify the port number for the HTTP server with the environment variable PORT.',
+    );
   }
 
   app.connectMicroservice(rabbitMQConfig(ExchangeType.VIEWED));
 
   await app.startAllMicroservices();
   await app.listen(port);
-  Logger.log(
-    `🚀 history microservice is running on: http://localhost:${port}`
-  );
+  Logger.log(`🚀 history microservice is running on: http://localhost:${port}`);
 }
 
 bootstrap();

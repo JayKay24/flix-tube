@@ -34,7 +34,10 @@ async function dropCollection(databaseName: string, collectionName: string) {
   await axios.get(url.href);
 }
 
-async function getCollection<T>(databaseName: string, collectionName: string): Promise<T> {
+async function getCollection<T>(
+  databaseName: string,
+  collectionName: string,
+): Promise<T> {
   const url = new URL(`${dbFixturesURL}/get-collection`);
   url.searchParams.append('db', databaseName);
   url.searchParams.append('collection', collectionName);
@@ -43,4 +46,10 @@ async function getCollection<T>(databaseName: string, collectionName: string): P
   return response.data;
 }
 
-export { loadFixture, unloadFixture, dropDatabase, dropCollection, getCollection };
+export {
+  loadFixture,
+  unloadFixture,
+  dropDatabase,
+  dropCollection,
+  getCollection,
+};

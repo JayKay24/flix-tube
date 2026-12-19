@@ -7,4 +7,3 @@ services:
       dockerfile: apps/azure-storage/Dockerfile-prod
     depends_on:
       - db-fixture-rest-api
-    

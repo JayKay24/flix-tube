@@ -45,7 +45,7 @@ spec:
               valueFrom:
                 configMapKeyRef:
                   name: video-streaming-config
-                  key: rabbit 
+                  key: rabbit
             - name: VIDEO_STORAGE_HOST
               valueFrom:
                 configMapKeyRef:

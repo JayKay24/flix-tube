@@ -1,13 +1,13 @@
-"use client"
+'use client';
 
-import { useState } from "react";
-import axios from "axios";
+import { useState } from 'react';
+import axios from 'axios';
 
 interface IVideo {
   _id: string;
   url: string;
   name: string;
-};
+}
 
 function useVideos() {
   const [videos, setVideos] = useState<IVideo[]>([]);

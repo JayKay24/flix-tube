@@ -1,25 +1,23 @@
-"use client"
+'use client';
 
-import { useHistory } from "@/hooks/useHistory";
-import Link from "next/link"
-import { useEffect } from "react";
+import { useHistory } from '@/hooks/useHistory';
+import Link from 'next/link';
+import { useEffect } from 'react';
 
 export default function Index() {
   const { fetchHistory, history } = useHistory();
 
   useEffect(() => {
     (async () => {
-      await fetchHistory("/api/history");
-    })()
+      await fetchHistory('/api/history');
+    })();
   }, []);
 
   return (
     <div className="flex flex-col">
       <div className="border-b-2 bg-gray-100">
         <div className="nav flex flex-row items-center mt-1 p-2">
-          <div className="text-xl font-bold">
-            FlixTube
-          </div>
+          <div className="text-xl font-bold">FlixTube</div>
           <Link className="ml-16" href="/">
             Videos
           </Link>
@@ -41,15 +39,11 @@ export default function Index() {
               </tr>
             </thead>
             <tbody>
-              {
-                history.map((historyItem) => (
-                  <tr className="mt-1" key={historyItem._id}>
-                    <td className="border-2 p-1 px-2">
-                      {historyItem.videoId}
-                    </td>
-                  </tr>
-                ))
-              }
+              {history.map((historyItem) => (
+                <tr className="mt-1" key={historyItem._id}>
+                  <td className="border-2 p-1 px-2">{historyItem.videoId}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>

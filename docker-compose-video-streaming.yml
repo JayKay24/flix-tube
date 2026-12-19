@@ -9,7 +9,7 @@ services:
       context: .
     container_name: video-streaming
     ports:
-      - "4002:${PORT}"
+      - '4002:${PORT}'
     depends_on:
       rabbit:
         condition: service_healthy
@@ -26,4 +26,4 @@ services:
       - VIDEO_STORAGE_HOST=${VIDEO_STORAGE_HOST}
       - VIDEO_STORAGE_PORT=${VIDEO_STORAGE_PORT}
       - RABBIT=${RABBIT}
-    restart: "no"
+    restart: 'no'

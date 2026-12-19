@@ -7,7 +7,7 @@ services:
       context: .
     container_name: history
     ports:
-      - "4003:${PORT}"
+      - '4003:${PORT}'
     depends_on:
       rabbit:
         condition: service_healthy
@@ -19,4 +19,4 @@ services:
       - HISTORY_DBNAME=${HISTORY_DBNAME}
       - HISTORY_DBHOST=${HISTORY_DBHOST}
       - NODE_ENV=development
-    restart: "no"
+    restart: 'no'

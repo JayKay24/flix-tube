@@ -1,4 +1,4 @@
 export enum ExchangeType {
   VIEWED = 'viewed',
-  VIDEO_UPLOADED = 'video-uploaded'
+  VIDEO_UPLOADED = 'video-uploaded',
 }

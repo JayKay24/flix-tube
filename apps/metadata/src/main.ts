@@ -13,7 +13,9 @@ async function bootstrap() {
   app.enableCors();
   const port = process.env.PORT;
   if (!port) {
-    throw new Error("Please specify the port number for the HTTP server with the environment variable PORT.");
+    throw new Error(
+      'Please specify the port number for the HTTP server with the environment variable PORT.',
+    );
   }
 
   app.connectMicroservice(rabbitMQConfig(ExchangeType.VIDEO_UPLOADED));
@@ -21,7 +23,7 @@ async function bootstrap() {
   await app.startAllMicroservices();
   await app.listen(port);
   Logger.log(
-    `🚀 metadata microservice is running on: http://localhost:${port}`
+    `🚀 metadata microservice is running on: http://localhost:${port}`,
   );
 }
 

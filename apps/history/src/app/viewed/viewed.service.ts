@@ -7,7 +7,9 @@ import { IViewed } from '@flix-tube/rmq-broker';
 
 @Injectable()
 export class ViewedService {
-  constructor(@InjectModel(Viewed.name) private readonly viewedModel: Model<Viewed>) {}
+  constructor(
+    @InjectModel(Viewed.name) private readonly viewedModel: Model<Viewed>,
+  ) {}
 
   async create(viewed: IViewed) {
     await this.viewedModel.create({ videoId: viewed.videoId });

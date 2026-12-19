@@ -9,4 +9,3 @@ services:
       dockerfile: apps/video-streaming/Dockerfile-prod
     depends_on:
       - db-fixture-rest-api
-    

@@ -1,4 +1,4 @@
-"use client"
+'use client';
 
 import { useEffect } from 'react';
 import { useVideos } from '../hooks/useVideos';
@@ -10,7 +10,7 @@ export default function Index() {
   useEffect(() => {
     (async () => {
       await fetchVideos('/api/video');
-    })()
+    })();
   }, []);
   /*
    * Replace the elements below with your own.
@@ -21,9 +21,7 @@ export default function Index() {
     <div className="flex flex-col">
       <div className="border-b-2 bg-gray-100">
         <div className="nav flex flex-row items-center mt-1 p-2">
-          <div className="text-xl font-bold">
-            FlixTube
-          </div>
+          <div className="text-xl font-bold">FlixTube</div>
           <Link className="ml-16 border-b-2 border-blue-600" href="/">
             Videos
           </Link>
@@ -38,23 +36,19 @@ export default function Index() {
       <div className="m-4">
         <h1>Videos</h1>
         <div id="video-list" className="m-4">
-          {
-            videos.length > 0 ? (
-              <ul>
-                {
-                  videos.map((video) => (
-                    <li key={video._id}>
-                      <Link className="mt-1" href={`/play/${video._id}`}>
-                        {video.name}
-                      </Link>
-                    </li>
-                  ))
-                }
-              </ul>
-              ) : ( 
-                <div>No videos uploaded yet.</div> 
-              )
-          }
+          {videos.length > 0 ? (
+            <ul>
+              {videos.map((video) => (
+                <li key={video._id}>
+                  <Link className="mt-1" href={`/play/${video._id}`}>
+                    {video.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div>No videos uploaded yet.</div>
+          )}
         </div>
       </div>
     </div>

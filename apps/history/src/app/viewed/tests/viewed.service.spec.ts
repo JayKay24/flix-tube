@@ -14,8 +14,8 @@ describe('ViewedService', () => {
           provide: getModelToken(Viewed.name),
           useValue: {
             create: jest.fn(),
-          }
-        }
+          },
+        },
       ],
     }).compile();
 

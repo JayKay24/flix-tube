@@ -10,9 +10,9 @@ const METADATA_DBNAME = process.env.METADATA_DBNAME ?? '';
 
 @Module({
   imports: [
-    MongooseModule.forRoot(`${METADATA_DBHOST}/${METADATA_DBNAME}`), 
-    VideoModule, 
-    FlixTubeRmqBrokerModule
+    MongooseModule.forRoot(`${METADATA_DBHOST}/${METADATA_DBNAME}`),
+    VideoModule,
+    FlixTubeRmqBrokerModule,
   ],
   controllers: [AppController],
   providers: [AppService],

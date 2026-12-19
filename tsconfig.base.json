@@ -5,9 +5,7 @@
     "emitDeclarationOnly": true,
     "importHelpers": true,
     "isolatedModules": true,
-    "lib": [
-      "es2022"
-    ],
+    "lib": ["es2022"],
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "noEmitOnError": true,
@@ -18,14 +16,10 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "es2022",
-    "customConditions": [
-      "@flix-tube/source"
-    ],
+    "customConditions": ["@flix-tube/source"],
     "sourceMap": true,
     "paths": {
-      "@flix-tube/rmq-broker": [
-        "./libs/rmq-broker/src/index.ts"
-      ]
+      "@flix-tube/rmq-broker": ["./libs/rmq-broker/src/index.ts"]
     }
   }
 }

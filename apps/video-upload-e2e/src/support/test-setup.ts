@@ -3,7 +3,7 @@ import axios from 'axios';
 
 const VIDEO_UPLOAD_HOST = process.env.VIDEO_UPLOAD_HOST;
 if (!VIDEO_UPLOAD_HOST) {
-  console.error("VIDEO_UPLOAD_HOST is not defined");
+  console.error('VIDEO_UPLOAD_HOST is not defined');
   process.exit(1);
 }
 
