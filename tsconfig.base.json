@@ -20,6 +20,10 @@
     "sourceMap": true,
     "paths": {
       "@flix-tube/rmq-broker": ["./libs/rmq-broker/src/index.ts"]
-    }
+    },
+    "noUncheckedSideEffectImports": false,
+    "types": ["*"],
+    "esModuleInterop": false,
+    "ignoreDeprecations": "6.0"
   }
 }

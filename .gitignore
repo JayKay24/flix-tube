@@ -67,3 +67,8 @@ npm-cache/
 .next
 out
 next-env.d.ts
+.claude/worktrees
+.claude/settings.local.json
+.nx/polygraph
+.nx/self-healing
+.nx/migrate-runs
