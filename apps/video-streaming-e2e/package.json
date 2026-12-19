@@ -15,26 +15,26 @@
       },
       "load-fixture": {
         "executor": "nx:run-commands",
-        "options": {
-          "command": "npx ts-node apps/video-streaming-e2e/src/fixtures/load-fixture.ts"
-        },
         "dependsOn": [
           "start-dev-env"
-        ]
-      },
-      "e2e": {
-        "executor": "@nx/jest:jest",
-        "outputs": [
-          "{projectRoot}/apps/video-streaming-e2e/test-output/jest/coverage"
         ],
         "options": {
-          "jestConfig": "apps/video-streaming-e2e/jest.config.ts",
-          "passWithNoTests": true
-        },
+          "command": "npx ts-node apps/video-streaming-e2e/src/fixtures/load-fixture.ts"
+        }
+      },
+      "e2e": {
+        "outputs": [
+          "{projectRoot}/apps/video-streaming-e2e/test-output/jest/coverage",
+          "{projectRoot}/test-output/jest/coverage"
+        ],
         "dependsOn": [
           "load-fixture"
-        ]
+        ],
+        "options": {
+          "passWithNoTests": true
+        }
       }
-    }
+    },
+    "// targets": "to see all targets run: nx show project @flix-tube/video-streaming-e2e --web"
   }
 }

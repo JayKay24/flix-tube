@@ -8,15 +8,11 @@
     ],
     "targets": {
       "e2e": {
-        "executor": "@nx/jest:jest",
-        "outputs": [
-          "{projectRoot}/test-output/jest/coverage"
-        ],
         "options": {
-          "jestConfig": "apps/db-fixture-rest-api-e2e/jest.config.cts",
           "passWithNoTests": true
         }
       }
-    }
+    },
+    "// targets": "to see all targets run: nx show project @flix-tube/db-fixture-rest-api-e2e --web"
   }
 }

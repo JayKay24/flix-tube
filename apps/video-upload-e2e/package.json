@@ -8,15 +8,11 @@
     ],
     "targets": {
       "e2e": {
-        "executor": "@nx/jest:jest",
-        "outputs": [
-          "{projectRoot}/test-output/jest/coverage"
-        ],
         "options": {
-          "jestConfig": "apps/video-upload-e2e/jest.config.cts",
           "passWithNoTests": true
         }
       }
-    }
+    },
+    "// targets": "to see all targets run: nx show project @flix-tube/video-upload-e2e --web"
   }
 }
