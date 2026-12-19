@@ -4,8 +4,14 @@
     "allowJs": true,
     "outDir": "out-tsc/playwright",
     "sourceMap": false,
-    "ignoreDeprecations": "6.0",
-    "rootDir": "."
+    "rootDir": ".",
+    "lib": [
+      "es2022",
+      "dom"
+    ],
+    "types": [
+      "node"
+    ]
   },
   "include": [
     "**/*.ts",

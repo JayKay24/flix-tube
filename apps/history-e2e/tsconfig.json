@@ -5,10 +5,16 @@
     "esModuleInterop": true,
     "noUnusedLocals": false,
     "noImplicitAny": false,
-    "ignoreDeprecations": "6.0",
-    "rootDir": "."
+    "rootDir": ".",
+    "types": [
+      "jest",
+      "node"
+    ]
   },
-  "include": ["jest.config.ts", "src/**/*.ts"],
+  "include": [
+    "jest.config.ts",
+    "src/**/*.ts"
+  ],
   "references": [
     {
       "path": "../../libs/mongodb-fixtures"

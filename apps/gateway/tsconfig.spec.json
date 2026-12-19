@@ -3,10 +3,12 @@
   "compilerOptions": {
     "outDir": "./out-tsc/jest",
     "jsx": "preserve",
-    "types": ["jest", "node"],
+    "types": [
+      "jest",
+      "node"
+    ],
     "module": "esnext",
     "moduleResolution": "bundler",
-    "ignoreDeprecations": "6.0",
     "rootDir": "."
   },
   "include": [

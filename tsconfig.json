@@ -60,8 +60,5 @@
     {
       "path": "./libs/mongodb-fixtures"
     }
-  ],
-  "compilerOptions": {
-    "ignoreDeprecations": "6.0"
-  }
+  ]
 }
