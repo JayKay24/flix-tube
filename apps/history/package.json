@@ -78,6 +78,9 @@
       },
       "test": {
         "options": {
+          "env": {
+            "NODE_OPTIONS": "--experimental-vm-modules"
+          },
           "passWithNoTests": true,
           "coverage": true,
           "coverageDirectory": "test-coverage",
