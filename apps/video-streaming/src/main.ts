@@ -12,12 +12,14 @@ async function bootstrap() {
   app.enableCors();
   const port = process.env.PORT;
   if (!port) {
-    throw new Error("Please specify the port number for the HTTP server with the environment variable PORT.");
+    throw new Error(
+      'Please specify the port number for the HTTP server with the environment variable PORT.',
+    );
   }
 
   await app.listen(port);
   Logger.log(
-    `🚀 video-streaming microservice is running on: http://localhost:${port}`
+    `🚀 video-streaming microservice is running on: http://localhost:${port}`,
   );
 }
 

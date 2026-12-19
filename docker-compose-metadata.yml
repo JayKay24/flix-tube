@@ -8,11 +8,11 @@ services:
       context: .
     container_name: metadata
     ports:
-      - "4004:${PORT}"
+      - '4004:${PORT}'
     depends_on:
       db:
         condition: service_started
-      rabbit: 
+      rabbit:
         condition: service_healthy
       video-upload:
         condition: service_started
@@ -21,4 +21,4 @@ services:
       - METADATA_DBHOST=${METADATA_DBHOST}
       - METADATA_DBNAME=${METADATA_DBNAME}
       - RABBIT=${RABBIT}
-    restart: "no"
+    restart: 'no'

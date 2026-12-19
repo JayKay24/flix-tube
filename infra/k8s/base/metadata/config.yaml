@@ -3,7 +3,7 @@ apiVersion: v1
 metadata:
   name: metadata-config
 data:
-  port: "$PORT"
-  metadataDbHost: "$METADATA_DBHOST"
-  metadataDbName: "$METADATA_DBNAME"
-  rabbit: "$RABBIT"
+  port: '$PORT'
+  metadataDbHost: '$METADATA_DBHOST'
+  metadataDbName: '$METADATA_DBNAME'
+  rabbit: '$RABBIT'

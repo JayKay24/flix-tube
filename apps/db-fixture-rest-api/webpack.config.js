@@ -11,8 +11,11 @@ module.exports = {
   },
   resolve: {
     alias: {
-      '@flix-tube/dynamic-db': join(__dirname, '../../libs/dynamic-db/src/index.ts')
-    }
+      '@flix-tube/dynamic-db': join(
+        __dirname,
+        '../../libs/dynamic-db/src/index.ts',
+      ),
+    },
   },
   plugins: [
     new NxAppWebpackPlugin({

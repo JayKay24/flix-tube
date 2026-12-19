@@ -9,15 +9,15 @@
     ],
     "targets": {
       "e2e": {
-        "executor": "@nx/jest:jest",
         "outputs": [
-          "{projectRoot}/apps/azure-storage-e2e/test-output/jest/coverage"
+          "{projectRoot}/apps/azure-storage-e2e/test-output/jest/coverage",
+          "{projectRoot}/test-output/jest/coverage"
         ],
         "options": {
-          "jestConfig": "apps/azure-storage-e2e/jest.config.ts",
           "passWithNoTests": true
         }
       }
-    }
+    },
+    "// targets": "to see all targets run: nx show project azure-storage-e2e --web"
   }
 }

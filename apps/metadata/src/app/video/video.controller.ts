@@ -22,12 +22,15 @@ export class VideoController {
   @Get()
   async findAll(@Res() res: Response) {
     const videos = await this.videoService.findAll();
-    
+
     res.json(videos);
   }
 
   @Get(':id')
-  async findOne(@Param(new ValidationPipe()) params: GetVideoParam, @Res() res: Response) {
+  async findOne(
+    @Param(new ValidationPipe()) params: GetVideoParam,
+    @Res() res: Response,
+  ) {
     const video = await this.videoService.findOne(params.id);
     if (!video) {
       res.sendStatus(404);
@@ -48,7 +51,7 @@ export class VideoController {
 
   @EventPattern(ExchangeType.VIDEO_UPLOADED)
   async handleMessage(@Payload() msg: string) {
-    console.log("Received message: ", msg);
+    console.log('Received message: ', msg);
     const parsedMsg = JSON.parse(msg) as IVideoUploaded;
     await this.videoService.create(parsedMsg);
   }

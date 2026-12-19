@@ -6,11 +6,11 @@ services:
       dockerfile: apps/mock-storage/Dockerfile-dev
     container_name: video-storage
     ports:
-      - "4001:${PORT}"
+      - '4001:${PORT}'
     environment:
       - PORT=${PORT}
     volumes:
       - ./:/app:z
       - /app/node_modules
       - /app/.nx
-    restart: "no"
+    restart: 'no'

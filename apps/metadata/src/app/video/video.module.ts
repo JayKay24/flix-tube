@@ -6,7 +6,7 @@ import { Video, VideoSchema } from './schemas/video.schema';
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Video.name, schema: VideoSchema }]), 
+    MongooseModule.forFeature([{ name: Video.name, schema: VideoSchema }]),
   ],
   controllers: [VideoController],
   providers: [VideoService],

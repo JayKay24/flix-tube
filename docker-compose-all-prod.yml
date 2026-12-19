@@ -7,4 +7,3 @@ include:
   - ./docker-compose-video-streaming-prod.yml
   - ./docker-compose-video-upload-prod.yml
   - ./docker-compose-gateway-prod.yml
-  

@@ -4,7 +4,7 @@ on:
   pull_request:
     types: [opened]
     branches:
-      - "develop"
+      - 'develop'
 
 permissions:
   actions: read
@@ -19,11 +19,11 @@ jobs:
       HISTORY_DBHOST: ${{ secrets.HISTORY_DBHOST }}
       RABBIT: ${{ secrets.RABBIT }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - uses: actions/setup-node@v6
         with:
           node-version: 24.x
-          cache: "npm"
+          cache: 'npm'
 
       - name: Install dependencies
         run: npm install

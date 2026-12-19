@@ -3,6 +3,6 @@ apiVersion: v1
 metadata:
   name: db-fixture-rest-api-config
 data:
-  port: "$PORT"
-  fixturesDir: "$FIXTURES_DIR"
-  dbFixturesDbHost: "$DB_FIXTURES_DB_HOST"
+  port: '$PORT'
+  fixturesDir: '$FIXTURES_DIR'
+  dbFixturesDbHost: '$DB_FIXTURES_DB_HOST'

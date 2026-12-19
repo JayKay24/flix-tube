@@ -16,8 +16,8 @@ describe('ViewedController', () => {
           provide: getModelToken(Viewed.name),
           useValue: {
             create: jest.fn(),
-          }
-        }
+          },
+        },
       ],
     }).compile();
 

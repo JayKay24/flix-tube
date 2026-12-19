@@ -25,16 +25,19 @@ export class VideoController {
   }
 
   @Get(':id')
-  async findOne(@Param(new ValidationPipe()) params: GetVideoParams, @Res() res: Response) {
+  async findOne(
+    @Param(new ValidationPipe()) params: GetVideoParams,
+    @Res() res: Response,
+  ) {
     const videoId = params.id;
 
     const blobClient = await this.videoService.findOne(videoId);
-    
+
     const properties = await blobClient.getProperties();
 
     res.writeHead(200, {
-      "Content-Length": properties.contentLength,
-      "Content-Type": "video/mp4"
+      'Content-Length': properties.contentLength,
+      'Content-Type': 'video/mp4',
     });
 
     const response = await blobClient.download();

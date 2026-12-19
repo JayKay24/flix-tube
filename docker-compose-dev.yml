@@ -12,12 +12,12 @@ services:
       - /app/node_modules
       - /app/.nx
     ports:
-      - "4001:${PORT}"
+      - '4001:${PORT}'
     environment:
       - PORT=${PORT}
       - STORAGE_ACCOUNT_NAME=${STORAGE_ACCOUNT_NAME}
       - STORAGE_ACCESS_KEY=${STORAGE_ACCESS_KEY}
-    restart: "no"
+    restart: 'no'
 
   video-streaming:
     image: video-streaming
@@ -30,7 +30,7 @@ services:
       - /app/node_modules
       - /app/.nx
     ports:
-      - "4002:${PORT}"
+      - '4002:${PORT}'
     depends_on:
       rabbit:
         condition: service_healthy
@@ -44,7 +44,7 @@ services:
       - DBNAME=${DBNAME}
       - VIDEO_STORAGE_HOST=${VIDEO_STORAGE_HOST}
       - VIDEO_STORAGE_PORT=${VIDEO_STORAGE_PORT}
-    restart: "no"
+    restart: 'no'
 
   history:
     image: history
@@ -57,7 +57,7 @@ services:
       - /app/node_modules
       - /app/.nx
     ports:
-      - "4003:${PORT}"
+      - '4003:${PORT}'
     depends_on:
       rabbit:
         condition: service_healthy
@@ -69,8 +69,8 @@ services:
       - HISTORY_DBNAME=${HISTORY_DBNAME}
       - HISTORY_DBHOST=${HISTORY_DBHOST}
       - NODE_ENV=development
-    restart: "no"
-  
+    restart: 'no'
+
   metadata:
     image: metadata
     build:
@@ -82,7 +82,7 @@ services:
       - /app/node_modules
       - /app/.nx
     ports:
-      - "4004:${PORT}"
+      - '4004:${PORT}'
     depends_on:
       db:
         condition: service_started
@@ -90,8 +90,8 @@ services:
       - PORT=${PORT}
       - DBHOST=${DBHOST}
       - DBNAME=${DBNAME}
-    restart: "no"
-  
+    restart: 'no'
+
   gateway:
     image: gateway
     build:
@@ -103,7 +103,7 @@ services:
       - /app/node_modules
       - /app/.nx
     ports:
-      - "4005:${PORT}"
+      - '4005:${PORT}'
     depends_on:
       metadata:
         condition: service_started
@@ -112,8 +112,7 @@ services:
     environment:
       - PORT=${PORT}
       - NODE_ENV=development
-    restart: "no"
-      
+    restart: 'no'
 
   db-fixture-rest-api:
     image: db-fixture-rest-api
@@ -122,7 +121,7 @@ services:
       dockerfile: apps/db-fixture-rest-api/Dockerfile-dev
     container_name: db-fixture-rest-api
     ports:
-      - "9000:${PORT}"
+      - '9000:${PORT}'
     depends_on:
       db:
         condition: service_started
@@ -134,5 +133,4 @@ services:
       - DB_FIXTURES_HOST=${DB_FIXTURES_HOST}
       - FIXTURES_DIR=${FIXTURES_DIR}
       - PORT=${PORT}
-    restart: "always"
-
+    restart: 'always'

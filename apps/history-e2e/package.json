@@ -9,15 +9,15 @@
     ],
     "targets": {
       "e2e": {
-        "executor": "@nx/jest:jest",
         "outputs": [
-          "{projectRoot}/apps/history-e2e/test-output/jest/coverage"
+          "{projectRoot}/apps/history-e2e/test-output/jest/coverage",
+          "{projectRoot}/test-output/jest/coverage"
         ],
         "options": {
-          "jestConfig": "apps/history-e2e/jest.config.ts",
           "passWithNoTests": true
         }
       }
-    }
+    },
+    "// targets": "to see all targets run: nx show project history-e2e --web"
   }
 }

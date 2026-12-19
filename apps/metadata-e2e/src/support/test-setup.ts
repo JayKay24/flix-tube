@@ -3,7 +3,7 @@ import axios from 'axios';
 
 const METADATA_HOST = process.env.METADATA_HOST;
 if (!METADATA_HOST) {
-  console.error("METADATA_HOST is not defined");
+  console.error('METADATA_HOST is not defined');
   process.exit(1);
 }
 

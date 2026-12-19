@@ -88,6 +88,21 @@
       "options": {
         "targetName": "e2e"
       }
+    },
+    {
+      "plugin": "@nx/jest/plugin",
+      "options": {
+        "targetName": "e2e"
+      },
+      "include": [
+        "apps/azure-storage-e2e/**/*",
+        "apps/db-fixture-rest-api-e2e/**/*",
+        "apps/history-e2e/**/*",
+        "apps/metadata-e2e/**/*",
+        "apps/mock-storage-e2e/**/*",
+        "apps/video-streaming-e2e/**/*",
+        "apps/video-upload-e2e/**/*"
+      ]
     }
   ],
   "targetDefaults": {
@@ -107,5 +122,8 @@
         "linter": "eslint"
       }
     }
+  },
+  "affected": {
+    "legacy": true
   }
 }

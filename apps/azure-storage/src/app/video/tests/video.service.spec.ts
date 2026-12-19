@@ -43,7 +43,8 @@ describe('VideoService', () => {
 
       const blobClient = await service.findOne(videoId);
 
-      const containerClient = blobServiceClient.getContainerClient(containerName);
+      const containerClient =
+        blobServiceClient.getContainerClient(containerName);
       expect(containerClient.getBlobClient).toHaveBeenCalledWith(videoId);
       expect(blobClient).toBeDefined();
     });

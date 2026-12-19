@@ -1,5 +1,12 @@
 # Add files here to ignore them from prettier formatting
 /dist
+**/dist
 /coverage
-/.nx/cache
-/.nx/workspace-data
+**/test-coverage
+**/test-output
+**/.next
+**/out-tsc
+/.nx
+package-lock.json
+infra/terraform/**/.terraform
+infra/terraform/**/*.tfstate*

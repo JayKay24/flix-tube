@@ -11,8 +11,11 @@ module.exports = {
   },
   resolve: {
     alias: {
-      '@flix-tube/rmq-broker': join(__dirname, '../../libs/rmq-broker/src/index.ts')
-    }
+      '@flix-tube/rmq-broker': join(
+        __dirname,
+        '../../libs/rmq-broker/src/index.ts',
+      ),
+    },
   },
   plugins: [
     new NxAppWebpackPlugin({

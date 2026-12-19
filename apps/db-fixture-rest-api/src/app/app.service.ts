@@ -7,7 +7,8 @@ import { InjectConnection } from '@nestjs/mongoose';
 import { Connection } from 'mongoose';
 
 const fixturesDirectory = process.env.FIXTURES_DIR || 'fixtures';
-const databaseHost = process.env.DB_FIXTURES_HOST || 'mongodb://localhost:27017';
+const databaseHost =
+  process.env.DB_FIXTURES_HOST || 'mongodb://localhost:27017';
 
 @Injectable()
 export class AppService {
@@ -30,7 +31,7 @@ export class AppService {
     const fixtures = new Fixtures({
       dir,
       filter,
-      mute: false
+      mute: false,
     });
 
     await fixtures.connect(`${databaseHost}/${databaseName}`);
@@ -52,7 +53,7 @@ export class AppService {
     const fixtures = new Fixtures({
       dir,
       filter,
-      mute: false
+      mute: false,
     });
 
     await fixtures.connect(`${databaseHost}/${databaseName}`);
@@ -61,9 +62,14 @@ export class AppService {
   }
 
   async getFixturesDirs() {
-    const fixtureFilePaths = await globby.globby([fixturesDirectory + "/**/*.js", fixturesDirectory + "/**/*.json"]);
-    console.log("Fixture File Paths: ", fixtureFilePaths);
-    return fixtureFilePaths.map((fixtureFilePath) => path.basename(path.dirname(fixtureFilePath)));
+    const fixtureFilePaths = await globby.globby([
+      fixturesDirectory + '/**/*.js',
+      fixturesDirectory + '/**/*.json',
+    ]);
+    console.log('Fixture File Paths: ', fixtureFilePaths);
+    return fixtureFilePaths.map((fixtureFilePath) =>
+      path.basename(path.dirname(fixtureFilePath)),
+    );
   }
 
   async checkReadiness(): Promise<boolean> {

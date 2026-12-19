@@ -3,7 +3,7 @@ import axios from 'axios';
 
 const DB_FIXTURES_HOST = process.env.DB_FIXTURES_HOST;
 if (!DB_FIXTURES_HOST) {
-  console.error("DB_FIXTURES_HOST is not defined");
+  console.error('DB_FIXTURES_HOST is not defined');
   process.exit(1);
 }
 

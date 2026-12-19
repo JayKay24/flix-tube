@@ -1,7 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { CreateVideoDto } from './dto/create-video.dto';
 import { UpdateVideoDto } from './dto/update-video.dto';
-import { BlobServiceClient, StorageSharedKeyCredential } from '@azure/storage-blob';
+import {
+  BlobServiceClient,
+  StorageSharedKeyCredential,
+} from '@azure/storage-blob';
 
 const STORAGE_ACCOUNT_NAME = process.env.STORAGE_ACCOUNT_NAME ?? '';
 const STORAGE_ACCESS_KEY = process.env.STORAGE_ACCESS_KEY ?? '';
@@ -15,9 +18,11 @@ export class VideoService {
 
   findOne(videoId: string) {
     const blobService = this.createBlobService();
-    const containerClient = blobService.getContainerClient(STORAGE_CONTAINER_NAME);
+    const containerClient = blobService.getContainerClient(
+      STORAGE_CONTAINER_NAME,
+    );
     const blobClient = containerClient.getBlobClient(videoId);
-    
+
     return blobClient;
   }
 
@@ -30,8 +35,14 @@ export class VideoService {
   }
 
   createBlobService() {
-    const sharedKeyCredential = new StorageSharedKeyCredential(STORAGE_ACCOUNT_NAME, STORAGE_ACCESS_KEY);
-    const blobService = new BlobServiceClient(`https://${STORAGE_ACCOUNT_NAME}.blob.core.windows.net`, sharedKeyCredential);
+    const sharedKeyCredential = new StorageSharedKeyCredential(
+      STORAGE_ACCOUNT_NAME,
+      STORAGE_ACCESS_KEY,
+    );
+    const blobService = new BlobServiceClient(
+      `https://${STORAGE_ACCOUNT_NAME}.blob.core.windows.net`,
+      sharedKeyCredential,
+    );
     return blobService;
   }
 }

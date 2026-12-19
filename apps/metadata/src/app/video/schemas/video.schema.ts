@@ -7,7 +7,7 @@ export type VideoDocument = HydratedDocument<Video>;
 export class Video {
   @Prop()
   name!: string;
-  
+
   @Prop()
   videoPath!: string;
 

@@ -39,6 +39,9 @@ describe('GET /video/:id', () => {
     expect(res.status).toBe(200);
     expect(data).toHaveProperty('name', 'SampleVideo_1280x720_1mb.mp4');
     expect(data).toHaveProperty('_id', videoId);
-    expect(data).toHaveProperty('url', `http://localhost:3333/videos/${videoId}`);
+    expect(data).toHaveProperty(
+      'url',
+      `http://localhost:3333/videos/${videoId}`,
+    );
   });
 });

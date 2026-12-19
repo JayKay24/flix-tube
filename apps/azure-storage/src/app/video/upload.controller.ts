@@ -1,7 +1,15 @@
-import { Controller, Post, Param, Req, Res, Headers, ValidationPipe } from "@nestjs/common";
-import type { Request, Response } from "express";
-import { VideoService } from "./video.service";
-import { GetVideoParams } from "./dto/params-video.dto";
+import {
+  Controller,
+  Post,
+  Param,
+  Req,
+  Res,
+  Headers,
+  ValidationPipe,
+} from '@nestjs/common';
+import type { Request, Response } from 'express';
+import { VideoService } from './video.service';
+import { GetVideoParams } from './dto/params-video.dto';
 
 const STORAGE_CONTAINER_NAME = process.env.STORAGE_CONTAINER_NAME ?? 'videos';
 
@@ -11,15 +19,17 @@ export class UploadController {
 
   @Post(':id')
   async upload(
-    @Param(new ValidationPipe()) params: GetVideoParams, 
-    @Req() req: Request, 
-    @Res() res: Response, 
-    @Headers('content-type') contentType: string
+    @Param(new ValidationPipe()) params: GetVideoParams,
+    @Req() req: Request,
+    @Res() res: Response,
+    @Headers('content-type') contentType: string,
   ) {
     const videoId = params.id;
 
     const blobService = this.videoService.createBlobService();
-    const containerClient = blobService.getContainerClient(STORAGE_CONTAINER_NAME);
+    const containerClient = blobService.getContainerClient(
+      STORAGE_CONTAINER_NAME,
+    );
 
     await containerClient.createIfNotExists();
 
@@ -28,6 +38,6 @@ export class UploadController {
     await blockBlobClient.setHTTPHeaders({
       blobContentType: contentType,
     });
-    res.status(200).json({ url: blockBlobClient.url});
+    res.status(200).json({ url: blockBlobClient.url });
   }
 }

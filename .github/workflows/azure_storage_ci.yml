@@ -4,7 +4,7 @@ on:
   pull_request:
     types: [opened]
     branches:
-      - "develop"
+      - 'develop'
 
 permissions:
   actions: read
@@ -18,11 +18,11 @@ jobs:
       STORAGE_ACCOUNT_NAME: ${{ secrets.STORAGE_ACCOUNT_NAME }}
       STORAGE_ACCESS_KEY: ${{ secrets.STORAGE_ACCESS_KEY }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - uses: actions/setup-node@v6
         with:
           node-version: 24.x
-          cache: "npm"
+          cache: 'npm'
 
       - name: Install dependencies
         run: npm install

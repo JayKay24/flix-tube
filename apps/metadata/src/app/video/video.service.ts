@@ -2,16 +2,22 @@ import { Injectable } from '@nestjs/common';
 import { UpdateVideoDto } from './dto/update-video.dto';
 import { InjectModel } from '@nestjs/mongoose';
 import { Video } from './schemas/video.schema';
-import mongoose, { Model } from 'mongoose';
+import { Model } from 'mongoose';
 import { IVideoUploaded } from '@flix-tube/rmq-broker';
 
 @Injectable()
 export class VideoService {
-  constructor(@InjectModel(Video.name) private readonly videoModel: Model<Video>) {}
+  constructor(
+    @InjectModel(Video.name) private readonly videoModel: Model<Video>,
+  ) {}
 
   async create(uploadedVideo: IVideoUploaded) {
-    console.log("Creating video metadata: ", uploadedVideo);
-    await this.videoModel.create({ _id: uploadedVideo.id, name: uploadedVideo.name, url: uploadedVideo?.url ?? ''});
+    console.log('Creating video metadata: ', uploadedVideo);
+    await this.videoModel.create({
+      _id: uploadedVideo.id,
+      name: uploadedVideo.name,
+      url: uploadedVideo?.url ?? '',
+    });
   }
 
   async findAll() {
